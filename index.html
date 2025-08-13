@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GSA Pitch: The Campus AI Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Slate, Stone) with a Teal Accent -->
+    <!-- Application Structure Plan: The application is structured as a narrative-driven, single-page experience. It begins with a landing section (The Hook) that presents a relatable campus problem. Clicking a button transitions the user to the main interactive section, which features a central "campus map" visual metaphor. This map is a grid of interactive hotspots (e.g., Library, Auditorium). Clicking a hotspot dynamically updates a side panel with a specific scenario, a detailed description, and a simulated Gemini AI prompt/response. This structure makes the pitch highly engaging, replacing static text with a clickable "tour" of the user's vision. The final section serves as a Call to Action, wrapping up the narrative. This approach was chosen because it directly demonstrates the user's creativity, strategic thinking, and ability to use technology for communication, which are all key ambassador qualities. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: The entire creative pitch strategy -> Goal: Engage & Demonstrate -> Viz: Interactive Campus Map & Dynamic Content Panel -> Interaction: Click on a campus hotspot to reveal a new scenario. -> Justification: This interactive format is a powerful demonstration of the core pitch idea—an interactive digital portfolio. It's more memorable and impactful than a static document. -> Library/Method: Vanilla JS, Tailwind, Unicode.
+        - Report Info: Gemini AI's role in academics, events, and community building -> Goal: Show practical application -> Viz: Text blocks with simulated AI prompts/responses -> Interaction: Display on-click. -> Justification: This directly showcases familiarity with Gemini and provides concrete examples of how the user would fulfill the ambassador role. -> Library/Method: Vanilla JS for dynamic content updates.
+        - Report Info: Overall pitch narrative -> Goal: Guide the user -> Viz: Structured sections with clear headings and a central CTA -> Interaction: Button clicks for section transitions -> Justification: A clean, guided flow ensures the user doesn't get lost and experiences the full pitch narrative seamlessly. -> Library/Method: Vanilla JS for section toggling.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #1e293b; /* slate-800 */
+        }
+        .container-bg {
+            background-color: #f8fafc;
+        }
+        .text-accent {
+            color: #0d9488; /* teal-600 */
+        }
+        .bg-accent {
+            background-color: #0d9488;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .interactive-hotspot {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .interactive-hotspot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center p-4">
+
+    <!-- Pitch Container -->
+    <div id="pitch-container" class="w-full max-w-6xl container-bg card p-8 md:p-12 lg:p-16 flex flex-col items-center">
+        
+        <!-- Welcome Section -->
+        <div id="welcome-section" class="text-center transition-opacity duration-500 ease-in-out opacity-100">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-accent mb-4 leading-tight">My Pitch for the GSA Program</h1>
+            <p class="text-xl md:text-2xl font-medium mb-6 max-w-4xl">Lost in the library? Drowning in research? As your Campus AI Architect, I propose a solution to navigate student life with Gemini AI as our compass.</p>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-3xl">Click the button below to begin an interactive tour of how I'll transform our campus into a hub of innovation, collaboration, and learning.</p>
+            <button onclick="startTour()" class="bg-accent text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition-colors duration-300">
+                Begin the Tour »
+            </button>
+        </div>
+
+        <!-- Main Interactive Campus Section (Hidden initially) -->
+        <div id="tour-section" class="hidden w-full transition-opacity duration-500 ease-in-out">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-slate-800">Your Campus. Your AI. My Vision.</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Interactive Campus Hotspots -->
+                <div class="lg:col-span-1 flex flex-col items-center justify-center space-y-4">
+                    <div id="hotspot-academic" onclick="updateScenario('academic')" class="interactive-hotspot card p-6 w-full text-center">
+                        <span class="text-5xl mb-2 block">📚</span>
+                        <h3 class="font-bold text-xl">The Library</h3>
+                        <p class="text-slate-600">Research & Academics</p>
+                    </div>
+                    <div id="hotspot-events" onclick="updateScenario('events')" class="interactive-hotspot card p-6 w-full text-center">
+                        <span class="text-5xl mb-2 block">📢</span>
+                        <h3 class="font-bold text-xl">The Auditorium</h3>
+                        <p class="text-slate-600">Events & Workshops</p>
+                    </div>
+                    <div id="hotspot-community" onclick="updateScenario('community')" class="interactive-hotspot card p-6 w-full text-center">
+                        <span class="text-5xl mb-2 block">🤝</span>
+                        <h3 class="font-bold text-xl">The Common Area</h3>
+                        <p class="text-slate-600">Community & Collaboration</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Content Panel -->
+                <div class="lg:col-span-2 card p-8 flex flex-col justify-between">
+                    <div id="dynamic-content">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4">Click a campus location to explore my vision!</h3>
+                        <p class="text-lg text-slate-600">This tour will show you how I'll use Gemini AI to enhance academics, energize campus events, and build a thriving tech community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion Section (Hidden initially) -->
+        <div id="conclusion-section" class="hidden text-center transition-opacity duration-500 ease-in-out mt-12">
+            <h2 class="text-4xl font-bold text-accent mb-4">My Commitment:</h2>
+            <p class="text-xl text-slate-600 mb-6 max-w-4xl">I am not just seeking a title; I am seeking to become an enabler of innovation, a builder of communities, and a champion of Gemini AI. My proactive mindset, passion for learning, and a clear, actionable vision are the qualities I will bring to the Google Student Ambassador Program.</p>
+            <p class="text-xl font-bold text-slate-800 mb-2">Thank you for your time. I look forward to the opportunity to contribute.</p>
+            <div class="flex justify-center mt-6">
+                <span class="text-3xl">🚀✨</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const tourData = {
+            academic: {
+                title: 'Scenario: Gemini for Research & Academics',
+                description: 'Imagine a student drowning in a research paper. I would host "Gemini for Academic Excellence" sessions to teach advanced prompting and demonstrate how Gemini can be their personal research assistant.',
+                geminiPrompt: 'Prompt: "Draft an outline for a research paper on the socio-economic impact of sustainable urban farming in India, including key arguments and data points from recent studies."',
+                geminiResponse: 'Response: "1. Introduction: Thesis statement on impact... 2. Background: Overview of urban farming in India... 3. Socio-economic benefits: Job creation, food security... 4. Case Studies: Bengaluru and Mumbai..."'
+            },
+            events: {
+                title: 'Scenario: Gemini for Campus Events & Workshops',
+                description: 'I would organize engaging events like "AI-powered quiz nights" and "prompt battles." For an event on sustainable tech, I\'d use Gemini to create compelling promotional content that draws a crowd.',
+                geminiPrompt: 'Prompt: "Create a catchy slogan and three social media post ideas to promote a campus event called \'Gemini for a Green Campus\'."',
+                geminiResponse: 'Response: "Slogan: Power Your Planet with AI. Posts: 1. Ready to innovate? Join us... 2. Did you know AI can help fight climate change?... 3. See how Gemini powers sustainable solutions..."'
+            },
+            community: {
+                title: 'Scenario: Gemini for Community Building',
+                description: 'To foster a collaborative community, I\'ll create a "Gemini Innovation Hub." We\'ll run mini "solve-a-thons" where students from different streams use AI to tackle a real campus problem, such as improving a club\'s communication.',
+                geminiPrompt: 'Prompt: "As a student club leader, generate three creative and actionable ideas to improve member engagement using a collaborative AI platform."',
+                geminiResponse: 'Response: "1. AI-powered brainstorming sessions for project ideas... 2. Personalized weekly updates for members... 3. A collaborative document where members can jointly draft club goals with AI assistance..."'
+            }
+        };
+
+        const welcomeSection = document.getElementById('welcome-section');
+        const tourSection = document.getElementById('tour-section');
+        const conclusionSection = document.getElementById('conclusion-section');
+        const dynamicContent = document.getElementById('dynamic-content');
+        
+        function startTour() {
+            welcomeSection.classList.add('opacity-0');
+            setTimeout(() => {
+                welcomeSection.classList.add('hidden');
+                tourSection.classList.remove('hidden');
+                tourSection.classList.add('opacity-100');
+            }, 500);
+        }
+
+        function updateScenario(scenarioKey) {
+            const data = tourData[scenarioKey];
+            const contentHTML = `
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4 text-accent">${data.title}</h3>
+                <p class="text-lg text-slate-600 mb-6">${data.description}</p>
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <p class="font-semibold text-sm mb-2">Simulated Gemini Interaction:</p>
+                    <p class="text-sm font-mono text-gray-700 mb-2">${data.geminiPrompt}</p>
+                    <p class="text-sm font-mono text-gray-700">${data.geminiResponse}</p>
+                </div>
+            `;
+            dynamicContent.innerHTML = contentHTML;
+
+            const hotspots = document.querySelectorAll('.interactive-hotspot');
+            hotspots.forEach(hotspot => hotspot.classList.remove('bg-gray-100'));
+            document.getElementById(`hotspot-${scenarioKey}`).classList.add('bg-gray-100');
+
+            if (scenarioKey === 'community') {
+                setTimeout(() => {
+                    tourSection.classList.add('opacity-0');
+                    setTimeout(() => {
+                        tourSection.classList.add('hidden');
+                        conclusionSection.classList.remove('hidden');
+                        conclusionSection.classList.add('opacity-100');
+                    }, 500);
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
